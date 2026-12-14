@@ -82,11 +82,29 @@ const serviceSchema = ({ url, name, serviceType, description, audience, offers =
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
-    ${eyebrow('For home-service owners')}
-    <h1>More sold accounts. No team to hire.</h1>
+    ${eyebrow('For home service business owners, by home service business owners')}
+    <h1><span class="h1-kicker">Door-to-door sales and marketing deals for home-service owners</span>More sold accounts. No team to hire.</h1>
     <p class="lede">Swyft recruits, trains, houses, and manages the door-to-door reps who sell your service. Your crews keep installing. You pay a revenue share per account. You do not payroll anyone.</p>
-    <div class="cta-row">${cta('/contact/#lead-form', 'Book a call')}${cta('/partner/', 'Partner with us', { ghost: true })}</div>
-    ${answerBlock(`<strong>Swyft</strong> (${esc(business.legalName)}) runs the door-to-door sales team for home-service owners who want more accounts without building a sales force. We <a href="/how-it-works/">recruit, train, house, and manage</a> the reps. They sell your offer on your paperwork. You pay a commission per account under a <a href="/partner/">marketing deal</a>. No percentage is published. Book a call at <a href="/contact/#lead-form">the short form</a>, email <a href="mailto:${business.email}">${business.email}</a>, or call <a href="tel:${business.phoneE164}">${business.phone}</a>.`)}
+    <div class="tracks" role="group" aria-label="Choose a marketing deal">
+      <article class="track" aria-labelledby="track-pest">
+        <p class="kicker">For pest control owners</p>
+        <h2 id="track-pest">Pest control</h2>
+        <p>Door-to-door reps who sell recurring pest control agreements for pest control owners. You run the routes. Swyft runs the team at the door.</p>
+        ${cta('/partner/?industry=pest-control', 'Apply to Partner with Us')}
+      </article>
+      <article class="track" aria-labelledby="track-contractors">
+        <p class="kicker">For contractors</p>
+        <h2 id="track-contractors">Contractors</h2>
+        <p>Appointments set and booked onto your schedule for roofing, siding, windows, gutters, and other exteriors. Bathroom and kitchen remodelers too.</p>
+        ${cta('/partner/?industry=exteriors-and-roofing', 'Apply to Partner with Us')}
+      </article>
+      <article class="track track-wide" aria-labelledby="track-fiber">
+        <p class="kicker">For fiber companies</p>
+        <h2 id="track-fiber">Fiber</h2>
+        <p>Nationwide and regional fiber marketing deals. Door-to-door teams that sell fiber for companies that already have the right to sell it.</p>
+        ${cta('/industries/fiber-internet/#lead-form', 'Apply to Partner with Us')}
+      </article>
+    </div>
   </div>
 </section>
 <section class="section wrap" aria-labelledby="trust-h">
