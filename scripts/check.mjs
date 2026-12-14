@@ -41,7 +41,11 @@ for (const f of files) {
   else if (!html.includes(`<link rel="canonical" href="${SITE}/`)) errors.push(`${path}: canonical not on ${SITE}`);
   if (!BASE && /(?:href|src|action|content)="[^"]*\/swyft-hq\//.test(html)) errors.push(`${path}: leftover /swyft-hq base path`);
   if (!html.includes('id="lead-form"') || !html.includes('name="business"')) errors.push(`${path}: missing lead form`);
-  if (!html.includes('class="answer"')) errors.push(`${path}: missing answer block`);
+  // The homepage hero uses deal-track cards instead of a quick-answer box; its FAQ section still carries FAQPage schema.
+  if (path === '/') {
+    if (!html.includes('class="tracks"')) errors.push(`${path}: missing hero deal tracks`);
+    if (!html.includes('"@type":"FAQPage"')) errors.push(`${path}: missing FAQPage schema`);
+  } else if (!html.includes('class="answer"')) errors.push(`${path}: missing answer block`);
   for (const [k, v] of [['title', title], ['desc', desc], ['h1', h1]]) {
     if (!v) continue;
     if (seen[k].has(v)) errors.push(`${path}: duplicate ${k} with ${seen[k].get(v)}`);

@@ -63,4 +63,5 @@ export const knowsAbout = [
   { name: 'Water purification', wiki: 'https://en.wikipedia.org/wiki/Water_purification', wikidata: 'https://www.wikidata.org/wiki/Q550861' },
   { name: 'Security alarm', wiki: 'https://en.wikipedia.org/wiki/Security_alarm', wikidata: 'https://www.wikidata.org/wiki/Q7301230' },
   { name: 'Fiber to the x', wiki: 'https://en.wikipedia.org/wiki/Fiber_to_the_x', wikidata: 'https://www.wikidata.org/wiki/Q1412843' },
+  { name: 'Appointment setting for roofing, exterior, and remodeling contractors' },
 ];

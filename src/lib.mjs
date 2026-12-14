@@ -185,7 +185,7 @@ export const orgSchema = () => ({
     areaServed: 'US',
     availableLanguage: 'English',
   },
-  knowsAbout: knowsAbout.map((k) => ({ '@type': 'Thing', name: k.name, sameAs: [k.wiki, k.wikidata] })),
+  knowsAbout: knowsAbout.map((k) => ({ '@type': 'Thing', name: k.name, ...(k.wiki ? { sameAs: [k.wiki, k.wikidata].filter(Boolean) } : {}) })),
 });
 
 export const websiteSchema = () => ({

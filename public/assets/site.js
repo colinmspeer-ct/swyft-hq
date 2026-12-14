@@ -33,3 +33,15 @@
     });
   });
 })();
+// Preselect the industry on a lead form from ?industry=<slug>, e.g. /partner/?industry=pest-control.
+(function () {
+  var want = new URLSearchParams(location.search).get('industry');
+  if (!want) return;
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  want = slug(want);
+  document.querySelectorAll('form.lead-form select[name="service"]').forEach(function (sel) {
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value && slug(sel.options[i].value) === want) { sel.selectedIndex = i; break; }
+    }
+  });
+})();
